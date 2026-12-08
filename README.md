@@ -1,6 +1,6 @@
 # my-claude-skills
 
-저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 16개와 자동 점검 훅·운영 정책을 제공합니다.
+저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 17개와 자동 점검 훅·운영 정책을 제공합니다.
 
 ## 시작하기
 
@@ -69,6 +69,7 @@ bash my-claude-skills/scripts/setup.sh
 | [`codex`](skills/codex/SKILL.md) | Codex 의견 요청·교차 검증·리뷰·문서 초안 작성 |
 | [`gemini-rewrite`](skills/gemini-rewrite/SKILL.md) | 의미를 유지하며 한국어 문장 다듬기 |
 | [`naver-search`](skills/naver-search/SKILL.md) | 네이버 블로그·뉴스·카페·지식iN·웹문서 검색 |
+| [`pdf24-windows`](skills/pdf24-windows/SKILL.md) | Windows PC에 PDF24 Creator 설치, CLI로 PDF 병합·압축·변환 |
 | [`paper-search`](skills/paper-search/SKILL.md) | 논문 검색, 오픈 액세스 원문 내려받기, GitHub 구현·Hugging Face 모델 찾기 |
 | [`readme-writer`](skills/readme-writer/SKILL.md) | README 작성·축약·양식 정리 |
 | [`seminar-slides`](skills/seminar-slides/SKILL.md) | 세미나·강의 슬라이드를 마크다운 명세로 쓰고 개인 템플릿(또는 연구실 템플릿) pptx로 만들기 |
