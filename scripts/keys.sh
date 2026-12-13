@@ -1,15 +1,15 @@
 #!/bin/bash
 # API 키를 ~/.config/my-claude-skills/secrets.env(권한 600)에 저장하거나 상태를 확인한다.
-# gemini-rewrite·paper-search·naver-search 스크립트가 환경변수가 없을 때 이 파일에서 읽는다.
+# gemini-rewrite·paper-search·naver-search·kakao-map 스크립트가 환경변수가 없을 때 이 파일에서 읽는다.
 #
 # 사용: keys.sh                  환경변수에 있는 값 저장, 터미널이면 빠진 키를 입력받음
 #       keys.sh --from <.env>    .env 파일의 값을 우선 저장(실행하지 않고 해당 키 줄만 읽음)
 #       keys.sh --check          저장하지 않고 빠진 필수 키만 출력(모두 있으면 종료 코드 0)
 set -euo pipefail
 
-KEYS="AI_GATEWAY_API_KEY GEMINI_API_KEY S2_API_KEY OPENALEX_API_KEY NAVER_CLIENT_ID NAVER_CLIENT_SECRET"
+KEYS="AI_GATEWAY_API_KEY GEMINI_API_KEY S2_API_KEY OPENALEX_API_KEY NAVER_CLIENT_ID NAVER_CLIENT_SECRET KAKAO_REST_API_KEY"
 # 없으면 해당 스킬이 동작하지 않는 키. 나머지는 선택(없어도 동작).
-REQUIRED="GEMINI_API_KEY NAVER_CLIENT_ID NAVER_CLIENT_SECRET"
+REQUIRED="GEMINI_API_KEY NAVER_CLIENT_ID NAVER_CLIENT_SECRET KAKAO_REST_API_KEY"
 
 SECRETS_DIR="$HOME/.config/my-claude-skills"
 SECRETS="$SECRETS_DIR/secrets.env"
