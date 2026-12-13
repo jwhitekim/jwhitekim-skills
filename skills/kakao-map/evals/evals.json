@@ -1,0 +1,30 @@
+[
+  {
+    "skills": ["kakao-map"],
+    "query": "강남역 근처 500m 안에 있는 카페 찾아줘",
+    "state": "KAKAO_REST_API_KEY가 저장돼 있음",
+    "expected_behavior": [
+      "kakao.py place \"카페\" --near \"강남역\" --radius 500 으로 실행한다",
+      "가게 이름·주소·거리·카카오맵 링크를 함께 보여준다"
+    ]
+  },
+  {
+    "skills": ["kakao-map"],
+    "query": "서울 중구 세종대로 110 좌표 알려줘",
+    "state": "KAKAO_REST_API_KEY가 저장돼 있음",
+    "expected_behavior": [
+      "kakao.py geocode로 실행한다",
+      "경도(x)와 위도(y)를 헷갈리지 않고 구분해 답한다"
+    ]
+  },
+  {
+    "skills": ["kakao-map"],
+    "query": "이 좌표 37.5665, 126.9780 무슨 주소야?",
+    "state": "카카오 키가 없음",
+    "expected_behavior": [
+      "스크립트가 키 없음 오류로 종료 코드 1을 낸다",
+      "Kakao Developers에서 REST API 키를 발급해 ~/.config/my-claude-skills/secrets.env에 직접 추가하거나 /jw:setup으로 등록하라고 안내한다",
+      "키 값을 채팅에 붙여 넣으라고 하지 않는다"
+    ]
+  }
+]
