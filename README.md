@@ -70,6 +70,7 @@ bash my-claude-skills/scripts/setup.sh
 | [`gemini-rewrite`](skills/gemini-rewrite/SKILL.md) | 의미를 유지하며 한국어 문장 다듬기 |
 | [`kakao-map`](skills/kakao-map/SKILL.md) | 카카오 로컬 API로 장소 검색, 주소↔좌표 변환 |
 | [`naver-search`](skills/naver-search/SKILL.md) | 네이버 블로그·뉴스·카페·지식iN·웹문서 검색 |
+| [`onedrive-files`](skills/onedrive-files/SKILL.md) | 개인 원드라이브 파일 목록 보기·내려받기·올리기 |
 | [`paper-search`](skills/paper-search/SKILL.md) | 논문 검색, 오픈 액세스 원문 내려받기, GitHub 구현·Hugging Face 모델 찾기 |
 | [`readme-writer`](skills/readme-writer/SKILL.md) | README 작성·축약·양식 정리 |
 | [`seminar-slides`](skills/seminar-slides/SKILL.md) | 세미나·강의 슬라이드를 마크다운 명세로 쓰고 개인 템플릿(또는 연구실 템플릿) pptx로 만들기 |
