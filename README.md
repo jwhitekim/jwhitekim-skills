@@ -9,7 +9,7 @@ Git, Bash, Python 3, curl과 사용 가능한 Claude Code가 필요합니다.
 Claude Code에서 사용자 범위로 설치한 뒤 마무리 설정을 실행합니다.
 
 ```text
-/plugin marketplace add jwhitekim/my-claude-skills
+/plugin marketplace add jwhitekim/jwhitekim-skills
 /plugin install jw@jwhitekim-tools
 /jw:setup
 ```
@@ -19,8 +19,8 @@ Claude Code에서 사용자 범위로 설치한 뒤 마무리 설정을 실행�
 API 키 입력과 codex 로그인까지 터미널에서 한 번에 하려면 레포를 받아 직접 실행합니다.
 
 ```sh
-git clone https://github.com/jwhitekim/my-claude-skills
-bash my-claude-skills/scripts/setup.sh
+git clone https://github.com/jwhitekim/jwhitekim-skills
+bash jwhitekim-skills/scripts/setup.sh
 ```
 
 예전 `install.sh`(심볼릭 링크 방식)로 설치했다면 `/jw:setup`에 예전 설치 정리를 요청합니다. `~/.claude/skills` 링크와 옛 전역 훅을 지웁니다. 프로젝트에 남은 예전 훅 정리는 [setup 안내](skills/setup/SKILL.md#프로젝트에-남은-예전-껍데기)를 참고합니다.
