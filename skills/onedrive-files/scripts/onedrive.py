@@ -7,7 +7,7 @@
   onedrive.py ls [원격경로]          폴더 목록(기본: 루트)
   onedrive.py get <원격경로> [로컬경로]
   onedrive.py put <로컬경로> [원격경로]   원격경로가 /로 끝나면 그 폴더 안에 같은 이름으로 올린다
-  onedrive.py token                  웹 세션에 넣을 갱신 토큰을 출력한다(화면에만, 저장 안 함)
+  onedrive.py token                  갱신 토큰을 화면에 출력한다(비밀이므로 공유하지 않는다)
 
 키(필수): ONEDRIVE_CLIENT_ID(Azure 앱 등록의 애플리케이션 ID).
 토큰: ~/.config/my-claude-skills/onedrive-token.json에 저장한다. ONEDRIVE_REFRESH_TOKEN 환경변수가 새로 생기거나 바뀌면 저장된 토큰 대신 그 값을 쓴다.
@@ -162,7 +162,7 @@ def access_token():
         return cached["access_token"]
     refresh = cached.get("refresh_token") or os.environ.get("ONEDRIVE_REFRESH_TOKEN")
     if not refresh:
-        raise ApiError("로그인 정보가 없다. login --start로 로그인하거나 ONEDRIVE_REFRESH_TOKEN을 넣는다")
+        raise ApiError("로그인 정보가 없다. login --start로 로그인한다")
     tok = form(AUTH + "/token", {"grant_type": "refresh_token", "client_id": client_id(),
                                  "refresh_token": refresh, "scope": SCOPE})
     store(tok)
