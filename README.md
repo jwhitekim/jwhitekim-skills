@@ -74,6 +74,7 @@ bash jwhitekim-skills/scripts/setup.sh
 | [`paper-search`](skills/paper-search/SKILL.md) | 논문 검색, 오픈 액세스 원문 내려받기, GitHub 구현·Hugging Face 모델 찾기 |
 | [`readme-writer`](skills/readme-writer/SKILL.md) | README 작성·축약·양식 정리 |
 | [`seminar-slides`](skills/seminar-slides/SKILL.md) | 세미나·강의 슬라이드를 마크다운 명세로 쓰고 개인 템플릿(또는 연구실 템플릿) pptx로 만들기 |
+| [`trend-keywords`](skills/trend-keywords/SKILL.md) | 국내 뉴스·논문·정부 ICT 자료로 기업 동향 수집·검증·비교·보고 |
 
 전역으로 적용하는 작업 분담 기준은 [팀 운영 정책](team-policy.md)을 참고합니다.
 
