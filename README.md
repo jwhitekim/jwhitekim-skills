@@ -1,6 +1,6 @@
 # my-claude-skills
 
-저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 20개와 자동 점검 훅·운영 정책을 제공합니다.
+저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 23개와 자동 점검 훅·운영 정책을 제공합니다.
 
 ## 시작하기
 
@@ -74,6 +74,9 @@ bash jwhitekim-skills/scripts/setup.sh
 | [`paper-search`](skills/paper-search/SKILL.md) | 논문 검색, 오픈 액세스 원문 내려받기, GitHub 구현·Hugging Face 모델 찾기 |
 | [`pdf24-windows`](skills/pdf24-windows/SKILL.md) | Windows PC에 PDF24 Creator 설치, CLI로 PDF 병합·압축·변환 |
 | [`readme-writer`](skills/readme-writer/SKILL.md) | README 작성·축약·양식 정리 |
+| [`research-draft-review`](skills/research-draft-review/SKILL.md) | 발표 슬라이드·논문 초안을 한 번에 진단하고 고를 항목만 일괄 수정 |
+| [`research-feedback-discussion`](skills/research-feedback-discussion/SKILL.md) | 수정 요청의 원인·타당성을 토론한 뒤 합의한 변경을 모아 한 번에 반영 |
+| [`research-slide-style`](skills/research-slide-style/SKILL.md) | 발표·논문 문구를 개조식 학술 문체와 Research Gap·RQ 구성으로 정리 |
 | [`seminar-slides`](skills/seminar-slides/SKILL.md) | 세미나·강의 슬라이드를 마크다운 명세로 쓰고 개인 템플릿(또는 연구실 템플릿) pptx로 만들기 |
 | [`trend-keywords`](skills/trend-keywords/SKILL.md) | 국내 뉴스·논문·정부 ICT 자료로 기업 동향 수집·검증·비교·보고 |
 
