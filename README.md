@@ -1,4 +1,4 @@
-# my-claude-skills
+# jwhitekim-skills
 
 저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 23개와 자동 점검 훅·운영 정책을 제공합니다.
 

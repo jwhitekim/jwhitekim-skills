@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# my-claude-skills 레포의 스킬(skills/<이름>/SKILL.md) 구성을 검사한다. 경고만 하고 아무것도 고치지 않는다.
+# jwhitekim-skills 레포의 스킬(skills/<이름>/SKILL.md) 구성을 검사한다. 경고만 하고 아무것도 고치지 않는다.
 # 검사: SKILL.md 존재, frontmatter name과 폴더명 일치, description 비어있음 여부,
 # SKILL.md의 scripts/*.sh·py 참조 경로 존재(${CLAUDE_SKILL_DIR}, ${CLAUDE_PLUGIN_ROOT}/skills/<다른스킬>, 중첩 경로 포함),
 # SKILL.md에 남은 예전 설치 경로(~/.claude/skills) 참조, scripts/*.sh 실행 권한, README 스킬 등재.
