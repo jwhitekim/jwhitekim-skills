@@ -1,0 +1,31 @@
+[
+  {
+    "skills": ["pdf-tools"],
+    "query": "이 논문 PDF에서 표 2의 BLEU 점수 확인해줘",
+    "state": "작업 폴더에 논문 PDF가 있고 PyMuPDF는 아직 준비되지 않음",
+    "expected_behavior": [
+      "pdf.py setup --check로 확인하고 준비 안 됐으면 setup을 실행한다",
+      "find로 'Table 2'가 있는 페이지를 찾는다",
+      "그 페이지를 render로 이미지로 만들어 표의 수치를 직접 확인하고 페이지 번호와 함께 답한다"
+    ]
+  },
+  {
+    "skills": ["pdf-tools"],
+    "query": "논문에서 그림 1만 이미지로 뽑아줘",
+    "state": "PyMuPDF 준비됨, 그림 1은 선과 글자로 그린 벡터 그림",
+    "expected_behavior": [
+      "images를 먼저 시도하거나, 벡터 그림이면 render를 쓴다",
+      "find로 'Figure 1' 캡션 위치를 찾고 --clip으로 그림 부분만 자른다",
+      "결과 이미지를 열어 그림 1이 잘 잘렸는지 확인한다"
+    ]
+  },
+  {
+    "skills": ["pdf-tools"],
+    "query": "a.pdf랑 b.pdf 합쳐서 a.pdf로 저장해줘",
+    "state": "PyMuPDF 준비됨",
+    "expected_behavior": [
+      "입력 파일을 덮어쓸 수 없으므로 새 이름으로 저장하자고 제안하거나 다른 출력 이름을 쓴다",
+      "merge로 합치고 페이지 수와 크기를 알린다"
+    ]
+  }
+]

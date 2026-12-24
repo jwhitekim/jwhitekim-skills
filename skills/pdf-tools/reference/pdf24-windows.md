@@ -1,9 +1,6 @@
----
-name: pdf24-windows
-description: "Use when installing PDF24 Creator on a Windows PC or processing PDFs there with its CLI pdf24-DocTool.exe (merge, compress, convert to PDF, PDF/A profile) — \"PDF24 설치해줘\", \"PDF 합쳐줘\", \"PDF 용량 줄여줘\". Windows only; on Linux or macOS use qpdf, Ghostscript, OCRmyPDF instead."
----
+# PDF24 Creator (Windows only)
 
-# PDF24 Creator on Windows
+Use this only on Windows, and only for what `pdf.py` cannot do: converting Office files to PDF and applying PDF24 profiles (e.g. PDF/A). For text, figures, merge, split and compress, `pdf.py` works on Windows too.
 
 PDF24 Creator is a free Windows-only PDF suite. Installing it also installs a CLI:
 `C:\Program Files\PDF24\pdf24-DocTool.exe`.
@@ -17,7 +14,7 @@ If not on Windows (`$IsWindows` is `$false`, or `$env:OS` is not `Windows_NT`), 
 ## 2. Check whether PDF24 is installed
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\scripts\install.ps1" -CheckOnly
+powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\scripts\pdf24-install.ps1" -CheckOnly
 ```
 
 Exit code 0 means installed, and the script prints the DocTool path. Exit code 1 means not installed.
@@ -27,7 +24,7 @@ Exit code 0 means installed, and the script prints the DocTool path. Exit code 1
 Installing software changes the user's machine and needs administrator rights. Ask the user before running:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\scripts\install.ps1"
+powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\scripts\pdf24-install.ps1"
 ```
 
 The script tries, in order:
@@ -44,7 +41,7 @@ DocTool options can differ between versions. Before the first real job in a sess
 & "C:\Program Files\PDF24\pdf24-DocTool.exe" -help
 ```
 
-Compare its output with `reference/doctool-cli.md` and trust the `-help` output where they differ.
+Compare its output with `reference/pdf24-cli.md` and trust the `-help` output where they differ.
 
 ## 5. Run jobs
 

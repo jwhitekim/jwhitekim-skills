@@ -72,7 +72,7 @@ bash jwhitekim-skills/scripts/setup.sh
 | [`naver-search`](skills/naver-search/SKILL.md) | 네이버 블로그·뉴스·카페·지식iN·웹문서 검색 |
 | [`onedrive-files`](skills/onedrive-files/SKILL.md) | 개인 원드라이브 파일 목록 보기·내려받기·올리기 |
 | [`paper-search`](skills/paper-search/SKILL.md) | 논문 검색, 오픈 액세스 원문 내려받기, GitHub 구현·Hugging Face 모델 찾기 |
-| [`pdf24-windows`](skills/pdf24-windows/SKILL.md) | Windows PC에 PDF24 Creator 설치, CLI로 PDF 병합·압축·변환 |
+| [`pdf-tools`](skills/pdf-tools/SKILL.md) | 논문 PDF의 글·그림 뽑기, 페이지 이미지, 합치기·나누기·압축(윈도우는 PDF24로 Office 변환) |
 | [`readme-writer`](skills/readme-writer/SKILL.md) | README 작성·축약·양식 정리 |
 | [`research-draft-review`](skills/research-draft-review/SKILL.md) | 발표 슬라이드·논문 초안을 한 번에 진단하고 고를 항목만 일괄 수정 |
 | [`research-feedback-discussion`](skills/research-feedback-discussion/SKILL.md) | 수정 요청의 원인·타당성을 토론한 뒤 합의한 변경을 모아 한 번에 반영 |

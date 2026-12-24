@@ -34,7 +34,7 @@ $dt = @(
     "${env:ProgramFiles(x86)}\PDF24\pdf24-DocTool.exe"
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $dt) {
-    Write-Error 'pdf24-DocTool.exe not found. Run install.ps1 first.'
+    Write-Error 'pdf24-DocTool.exe not found. Run pdf24-install.ps1 first.'
     exit 1
 }
 

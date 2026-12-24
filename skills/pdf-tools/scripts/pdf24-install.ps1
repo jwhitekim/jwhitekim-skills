@@ -7,9 +7,9 @@
   Path to a PDF24 Creator MSI downloaded from https://tools.pdf24.org/en/creator.
   Used when winget is missing or fails.
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File install.ps1 -CheckOnly
-  powershell -ExecutionPolicy Bypass -File install.ps1
-  powershell -ExecutionPolicy Bypass -File install.ps1 -MsiPath C:\Downloads\pdf24-creator.msi
+  powershell -ExecutionPolicy Bypass -File pdf24-install.ps1 -CheckOnly
+  powershell -ExecutionPolicy Bypass -File pdf24-install.ps1
+  powershell -ExecutionPolicy Bypass -File pdf24-install.ps1 -MsiPath C:\Downloads\pdf24-creator.msi
 #>
 [CmdletBinding()]
 param(
