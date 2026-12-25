@@ -8,7 +8,7 @@ import { seoulDate } from "./dates.ts";
 export const ALIASES: Record<string, string> = { "논문": "openalex", "뉴스": "news", "동향": "itfind" };
 export const LABELS: Record<string, string> = { openalex: "논문", news: "뉴스", itfind: "동향" };
 
-export const GUIDE = `trend.mjs - LLM 에이전트 동향 수집
+export const GUIDE = `trend.mjs - 분야별 기업 동향 수집 (분야는 fields/<분야>.json)
 
   trend.mjs 전체        모든 자료를 한 번에 모아 output/ 폴더에 저장
   trend.mjs 논문        논문 많이 낸 기업 순위 (글로벌)
@@ -16,7 +16,8 @@ export const GUIDE = `trend.mjs - LLM 에이전트 동향 수집
   trend.mjs 동향        ICT 동향 보고서 목록
   trend.mjs 비교 논문   지난번 결과와 비교 (늘어난 기업, 새 항목)
 
-결과는 output/<이름>_<날짜>.csv 로 저장되고, 상위 10개를 화면에 보여 줍니다.
+모든 명령에 --field <분야>를 붙일 수 있습니다. 기본은 ai-agent입니다.
+결과는 output/<이름>_<날짜>.csv 로 저장되고(기본 분야가 아니면 <이름>-<분야>), 상위 10개를 화면에 보여 줍니다.
 세부 옵션: trend.mjs 논문 --help`;
 
 // 한글 등 전각 문자는 터미널에서 두 칸

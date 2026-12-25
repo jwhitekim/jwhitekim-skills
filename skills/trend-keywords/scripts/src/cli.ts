@@ -6,11 +6,27 @@ import * as output from "./output.ts";
 import { SOURCES } from "./sources/index.ts";
 import type { Source } from "./types.ts";
 import { saveResult } from "./results.ts";
+import { field, fieldIds, fieldLabel, tagField, useField } from "./field.ts";
+
+/** 어느 명령에서나 쓰는 --field <분야>를 떼어 내고 그 분야를 고른다. */
+function takeField(argv: string[]): string[] {
+  const rest: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--field" || a === "--분야") {
+      if (i + 1 >= argv.length) throw new Error("--field 뒤에 분야 이름을 쓰세요.");
+      useField(argv[++i]);
+    } else if (a.startsWith("--field=")) useField(a.slice(8));
+    else rest.push(a);
+  }
+  return rest;
+}
 
 /** 소스 하나를 실행해 저장하고 미리보기. 실패하면 이유를 한 줄로 보여 주고 false. */
 async function run(src: Source, opts: Record<string, unknown>): Promise<boolean> {
   if (opts.out && opts.out !== "-") output.assertOutputPath(String(opts.out));
-  const label = LABELS[src.name] ?? src.label;
+  const label = fieldLabel(LABELS[src.name] ?? src.label);
+  tagField(opts);
   console.error(`\n[${label}] 수집 중...`);
   let rows;
   try {
@@ -32,11 +48,11 @@ async function run(src: Source, opts: Record<string, unknown>): Promise<boolean>
 
 async function main(): Promise<number> {
   loadSecrets();
-  const raw = process.argv.slice(2);
+  const raw = takeField(process.argv.slice(2));
   const argv = [...raw.slice(0, 1).map((a) => ALIASES[a] ?? a), ...raw.slice(1)];
   if (argv[0] === "compare" || argv[0] === "비교") return compare.main(argv.slice(1));
   if (!argv.length || ["-h", "--help", "help", "도움말"].includes(argv[0])) {
-    console.log(GUIDE);
+    console.log(`${GUIDE}\n\n분야: ${fieldIds().join(", ")} (지금: ${field().id}, 바꾸려면 --field <분야>)`);
     return 0;
   }
   const cmd = argv[0] === "전체" ? "all" : argv[0];
@@ -58,7 +74,7 @@ async function main(): Promise<number> {
     if (parsed.opts.out === "-") {
       const results: Record<string, unknown> = {};
       for (const s of SOURCES) {
-        try { results[s.name] = { rows: await s.fetch(defaults(s.options)) }; ok++; }
+        try { const o = defaults(s.options); tagField(o); results[s.name] = { field: field().id, rows: await s.fetch(o) }; ok++; }
         catch (e) { results[s.name] = { error: (e as Error).message }; }
       }
       process.stdout.write(JSON.stringify(results, null, 2) + "\n");

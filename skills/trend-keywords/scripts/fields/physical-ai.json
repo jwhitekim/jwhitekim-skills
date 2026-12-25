@@ -1,0 +1,27 @@
+{
+  "name": "피지컬 AI",
+  "news": ["피지컬 AI", "휴머노이드", "로봇 파운데이션 모델"],
+  "papers": "\"physical AI\" OR \"embodied AI\" OR \"humanoid robot\" OR \"robot foundation model\" OR \"vision-language-action\"",
+  "reports": ["피지컬", "휴머노이드", "로봇"],
+  "particle_aliases": [],
+  "companies": {
+    "현대차그룹": ["현대차", "현대자동차", "보스턴다이나믹스", "Boston Dynamics"],
+    "삼성": ["삼성전자", "삼성"],
+    "LG": ["LG전자", "LG AI연구원", "LG"],
+    "네이버": ["네이버랩스", "네이버"],
+    "레인보우로보틱스": ["레인보우로보틱스"],
+    "두산로보틱스": ["두산로보틱스"],
+    "로보티즈": ["로보티즈"],
+    "에이로봇": ["에이로봇"],
+    "Tesla": ["테슬라", "Tesla", "옵티머스", "Optimus"],
+    "Nvidia": ["엔비디아", "NVIDIA", "Nvidia", "아이작", "GR00T"],
+    "Google": ["구글", "Google", "딥마인드", "DeepMind"],
+    "OpenAI": ["오픈AI", "OpenAI"],
+    "Figure AI": ["피규어AI", "피규어 AI", "Figure AI"],
+    "Unitree": ["유니트리", "Unitree"],
+    "Agility Robotics": ["어질리티 로보틱스", "애질리티 로보틱스", "Agility Robotics"],
+    "1X": ["1X테크놀로지스", "1X Technologies"],
+    "Physical Intelligence": ["피지컬 인텔리전스", "Physical Intelligence"]
+  },
+  "contexts": {}
+}

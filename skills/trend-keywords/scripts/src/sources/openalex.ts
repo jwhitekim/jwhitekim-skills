@@ -1,8 +1,8 @@
 // OpenAlex: 키워드 관련 논문의 기업 소속 기관 집계 (API 키 불필요).
 import type { Row, Source } from "../types.ts";
+import { field } from "../field.ts";
 
 const API = "https://api.openalex.org";
-const DEFAULT_QUERY = '"LLM agent" OR "agentic AI" OR "language model agents"';
 
 async function get(path: string, params: Record<string, string | number>): Promise<any> {
   const qs = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
@@ -16,13 +16,14 @@ export const source: Source = {
   label: "논문",
   description: "OpenAlex: 키워드 관련 논문의 기업 소속 기관 집계 (API 키 불필요)",
   options: [
-    { name: "query", type: "string", default: DEFAULT_QUERY },
+    { name: "query", type: "string", help: "기본: 분야 설정의 papers" },
     { name: "from", type: "string", default: "2024-01-01" },
     { name: "country", type: "string", default: "", help: "예: KR, US, CN (비우면 전체)" },
     { name: "top", type: "integer", default: 50 },
   ],
   async fetch(opts) {
-    const query = String(opts.query ?? DEFAULT_QUERY);
+    const query = String(opts.query || field().papers);
+    opts.query = query;
     const from = String(opts.from ?? "2024-01-01");
     const country = String(opts.country ?? "").toUpperCase();
     const top = Number(opts.top ?? 50);

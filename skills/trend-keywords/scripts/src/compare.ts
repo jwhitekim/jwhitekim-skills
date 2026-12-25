@@ -1,5 +1,6 @@
 /** output/의 같은 이름 결과 파일 중 최근 2개(또는 --from/--to)를 비교. */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { fieldLabel } from "./field.ts";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { ALIASES, LABELS, helpText, IO_OPTIONS, parseOptions, preview } from "./common.ts";
@@ -129,7 +130,7 @@ export function files(opts: Record<string, unknown>): [[string, string] | null, 
   if (src && dst) return [[src, dst], ""];
   const name = opts.name as string | undefined;
   if (!name) throw new Error("비교할 이름(논문|뉴스|동향) 또는 --from/--to를 지정하세요.");
-  const label = LABELS[ALIASES[name] ?? name] ?? name;
+  const label = fieldLabel(LABELS[ALIASES[name] ?? name] ?? name);
   const dir = "output";
   const list = existsSync(dir) ? readdirSync(dir) : [];
   const found = list

@@ -1,12 +1,12 @@
-// 네이버 뉴스(국내): 에이전트 기사에서 기업 언급 집계 (NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 필요).
+// 네이버 뉴스(국내): 분야 기사에서 기업 언급 집계 (NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 필요).
 import type { Row, Source } from "../types.ts";
 import { COMPANY_DICTIONARY_VERSION, evidence, rank } from "../companies.ts";
 import { applyReview, readReview } from "../review.ts";
 import { NEWS_DATE_POLICY, newsPeriod, seoulDate } from "../dates.ts";
 import { readNewsSnapshot } from "../news-snapshot.ts";
+import { field } from "../field.ts";
 
 const API = "https://naverapihub.apigw.ntruss.com/search/v1/news"; // NAVER API HUB
-const DEFAULT_QUERIES = ["AI 에이전트", "에이전틱 AI", "LLM 에이전트"];
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 export function clean(s: string): string {
@@ -36,9 +36,9 @@ async function search(query: string, start: number, cid: string, secret: string,
 export const source: Source = {
   name: "news",
   label: "뉴스",
-  description: "네이버 뉴스(국내): 에이전트 기사에서 기업 언급 집계 (NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 필요)",
+  description: "네이버 뉴스(국내): 분야 기사에서 기업 언급 집계 (NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 필요)",
   options: [
-    { name: "query", type: "string[]", help: `여러 번 지정 가능 (기본: ${DEFAULT_QUERIES.join(", ")})` },
+    { name: "query", type: "string[]", help: "여러 번 지정 가능 (기본: 분야 설정의 news)" },
     { name: "max", type: "integer", default: 1000, help: "검색어당 최대 기사 수 (API 한도 1000)" },
     { name: "mode", type: "string", default: "companies", choices: ["companies", "articles"], help: "companies: 기업별 집계, articles: 기사 목록" },
     { name: "days", type: "integer", default: 7, help: "한국 시간 오늘 포함 N개 날짜 (기본 7, 0: 기간 제한 없음)" },
@@ -55,7 +55,7 @@ export const source: Source = {
     }
     const cid = process.env.NAVER_CLIENT_ID, secret = process.env.NAVER_CLIENT_SECRET;
     if (!cid || !secret) throw new Error("NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 환경변수를 설정하세요.");
-    const queries = (opts.query as string[] | undefined)?.length ? (opts.query as string[]) : DEFAULT_QUERIES;
+    const queries = (opts.query as string[] | undefined)?.length ? (opts.query as string[]) : field().news;
     const max = Number(opts.max ?? 1000);
     const days = Number(opts.days ?? 7) || 0;
     if (!Number.isInteger(days) || days < 0 || !Number.isInteger(max) || max < 1 || max > 1000)

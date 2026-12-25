@@ -1,9 +1,9 @@
-// ITFIND(국내 공공): 한국연구재단_ICT동향정보에서 에이전트 관련 동향 자료 수집 (DATA_GO_KR_KEY 필요).
+// ITFIND(국내 공공): 한국연구재단_ICT동향정보에서 분야 관련 동향 자료 수집 (DATA_GO_KR_KEY 필요).
 import type { Row, Source } from "../types.ts";
 import { COMPANY_DICTIONARY_VERSION, match, rank } from "../companies.ts";
+import { field } from "../field.ts";
 
 const API = "http://open.itfind.or.kr/openapi/service/ICTTrendInformationService/getCrdnsScrapInfo";
-const DEFAULT_QUERIES = ["에이전트", "에이전틱", "LLM"];
 
 function unescapeXml(s: string): string {
   return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -50,9 +50,9 @@ function todayIso(): string {
 export const source: Source = {
   name: "itfind",
   label: "동향",
-  description: "ITFIND(국내 공공): 한국연구재단_ICT동향정보에서 에이전트 관련 동향 자료 수집 (DATA_GO_KR_KEY 필요)",
+  description: "ITFIND(국내 공공): 한국연구재단_ICT동향정보에서 분야 관련 동향 자료 수집 (DATA_GO_KR_KEY 필요)",
   options: [
-    { name: "query", type: "string[]", help: `여러 번 지정 가능 (기본: ${DEFAULT_QUERIES.join(", ")})` },
+    { name: "query", type: "string[]", help: "여러 번 지정 가능 (기본: 분야 설정의 reports)" },
     { name: "from", type: "string", default: "2024-01-01" },
     { name: "to", type: "string", default: todayIso() },
     { name: "search-type", type: "string", default: "0", help: "0: 전체(제목+출처+내용). 기본 0" },
@@ -62,7 +62,7 @@ export const source: Source = {
     opts["company-dictionary"] = COMPANY_DICTIONARY_VERSION;
     const key = process.env.DATA_GO_KR_KEY;
     if (!key) throw new Error("DATA_GO_KR_KEY 환경변수를 설정하세요.");
-    const queries = (opts.query as string[] | undefined)?.length ? (opts.query as string[]) : DEFAULT_QUERIES;
+    const queries = (opts.query as string[] | undefined)?.length ? (opts.query as string[]) : field().reports;
     const from = String(opts.from ?? "2024-01-01").replaceAll("-", "");
     const to = String(opts.to ?? todayIso()).replaceAll("-", "");
     const searchType = String(opts["search-type"] ?? opts.searchType ?? "0");
