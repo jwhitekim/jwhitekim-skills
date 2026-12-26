@@ -15,7 +15,7 @@ import { saveResult } from "../src/results.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 function temp(t: test.TestContext) {
-  const dir = mkdtempSync(join(tmpdir(), "trend-keywords-test-"));
+  const dir = mkdtempSync(join(tmpdir(), "research-survey-test-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

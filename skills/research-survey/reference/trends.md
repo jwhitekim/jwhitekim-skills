@@ -1,9 +1,6 @@
----
-name: trend-keywords
-description: "Use when collecting, verifying, comparing, and reporting industry trends or researching one company from Korean news, papers, and government ICT reports — \"동향 보고해줘\", \"요즘 뜨는 기업 알려줘\", \"지난번이랑 뭐 바뀌었어?\", \"업스테이지 조사해줘\", or suggesting trend keywords and Naver News search phrases with words to include or exclude — \"요즘 피지컬 AI 키워드 뽑아줘\", \"네이버 뉴스에서 검색할 키워드 알려줘\". For a simple Naver search, use naver-search instead."
----
+# 동향과 키워드 (trend.mjs)
 
-# trend-keywords
+`<스킬 폴더>`는 [SKILL.md](../SKILL.md)의 "도구 고르기"에 적힌 실제 경로로 바꿔 실행한다.
 
 국내 뉴스, 논문, 정부 ICT 동향 자료를 공식 API로 모아 어떤 기업이 무엇을 하는지 조사한다.
 개발·출시 기업을 보여 주는 뉴스를 우선하고, 논문과 동향 자료로 보완한다.
@@ -15,9 +12,9 @@ Node.js 24 이상이 필요하다(`node --version`). npm 패키지는 설치하�
 버전이 낮으면 사용자 확인을 받고 설치한다.
 
 ```bash
-node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 뉴스 --days 7 --mode articles --format json --out output/원본.json
-node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 논문 --country KR
-node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 비교 --from output/기준선_이전.csv --to output/기준선_이번.csv
+node <스킬 폴더>/scripts/trend/trend.mjs 뉴스 --days 7 --mode articles --format json --out output/원본.json
+node <스킬 폴더>/scripts/trend/trend.mjs 논문 --country KR
+node <스킬 폴더>/scripts/trend/trend.mjs 비교 --from output/기준선_이전.csv --to output/기준선_이번.csv
 ```
 
 | 명령 | 결과 | 주의 |
@@ -48,7 +45,7 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 비교 --from output/기준선_이전
 
 ## 분야
 
-분야마다 기본 검색어(뉴스·논문·동향)와 기업 사전을 `scripts/fields/<분야>.json`에 둔다.
+분야마다 기본 검색어(뉴스·논문·동향)와 기업 사전을 `<스킬 폴더>/scripts/trend/fields/<분야>.json`에 둔다.
 지금 있는 분야는 `ai-agent`(AI 에이전트)와 `physical-ai`(피지컬 AI)다. `--field`에는 파일 이름이나
 분야 이름(`피지컬AI`처럼 공백 무시)을 쓴다. 사용자가 분야를 말하지 않으면 기본 분야로 하고, 그렇게 했다고 밝힌다.
 
@@ -63,7 +60,7 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 비교 --from output/기준선_이전
 사용자가 네이버 뉴스 앱에서 직접 검색할 키워드를 고르게 돕는다. 기사를 대신 읽고 판단하지 않는다.
 
 ```bash
-node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 키워드 --field physical-ai --format json --out output/키워드.json
+node <스킬 폴더>/scripts/trend/trend.mjs 키워드 --field physical-ai --format json --out output/키워드.json
 ```
 
 1. 프로그램이 검색어마다 최근 기사 100건의 제목을 받아, 분야 검색어와 흔한 말을 뺀 단어·두 단어 묶음을 센다.
@@ -98,9 +95,9 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 키워드 --field physical-ai --forma
 ## 검증
 
 - 기사 목록의 `match_evidence`(기업, 별칭, 제목·설명 중 위치)를 보고 기사와 기업의 조합마다 판단한다. 대표 기사 하나로 기업 전체를 빼지 않는다.
-- `articles`는 자동으로 매칭된 수이지 확정된 관련 기사 수가 아니다. 제목 매칭(`title_articles`)과 설명에만 나온 것(`description_only_articles`)을 구분하고, 출처는 `representative_link`부터 본다.
+- `articles`는 자동으로 매칭된 수이지 확정된 관련 기사 수가 아니다. 제목 매칭(`title_articles`)과 설명에만 나온 것(`description_only_articles`)을 구분하고, 출처 링크는 `representative_link`부터 단다.
 - 그룹사·계열사는 대표명 하나로 묶고 합산 내역을 적는다. 같은 기사를 두 번 세지 않는다.
-- 네이버 뉴스는 건수·제목·링크만 쓰고 기사 설명이나 본문을 요약하지 않는다. 약관이 AI 요약을 금지할 가능성 때문이며, 공식 확인은 하지 못했다.
+- 네이버 뉴스는 건수·제목·날짜·링크만 쓰고, 기사를 열거나 설명·본문을 요약하지 않는다. 약관이 AI 요약을 금지할 가능성 때문이며, 공식 확인은 하지 못했다.
 
 뺄 기사는 아래 형식으로 적어 재집계한다. `link`와 `company`는 원본 값과 정확히 같아야 하고,
 같은 기사에 나온 다른 기업은 그대로 남는다. 원본 옆의 `.meta.json`도 있어야 한다.
@@ -110,7 +107,7 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 키워드 --field physical-ai --forma
 ```
 
 ```bash
-node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 뉴스 --input output/원본.json --review output/제외기록.json --out output/검증.csv
+node <스킬 폴더>/scripts/trend/trend.mjs 뉴스 --input output/원본.json --review output/제외기록.json --out output/검증.csv
 ```
 
 기업 사전이 바뀐 뒤 옛 원본을 재집계하면 설명에만 나온 새 기업은 찾지 못한다.

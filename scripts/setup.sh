@@ -56,7 +56,8 @@ fi
 
 if [ $CLEAN_LEGACY -eq 1 ]; then
   echo "== 예전 설치 정리"
-  for d in "$ROOT"/skills/*/; do
+  # 뒤의 이름은 research-survey로 합쳐져 폴더가 없어진 스킬이다.
+  for d in "$ROOT"/skills/*/ naver-search paper-search trend-keywords; do
     name="$(basename "$d")"
     link="$HOME/.claude/skills/$name"
     # 링크만 지운다. 사용자가 직접 만든 실제 폴더는 건드리지 않는다.

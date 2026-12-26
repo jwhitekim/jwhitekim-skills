@@ -1,9 +1,6 @@
----
-name: naver-search
-description: "Use when searching Korean-language web content such as Naver blogs, news, cafe posts, Knowledge iN answers, or web documents, especially recent domestic issues or reviews that WebSearch covers poorly — \"네이버에서 찾아줘\", \"국내 기사 최신순으로 찾아줘\", \"블로그 후기 찾아줘\"."
----
+# 네이버 검색 (naver.py)
 
-# naver-search
+`<스킬 폴더>`는 [SKILL.md](../SKILL.md)의 "도구 고르기"에 적힌 실제 경로로 바꿔 실행한다.
 
 WebSearch는 미국 기준이라 한국어 자료에 약하다. 네이버 검색 Open API로 국내
 블로그·뉴스·카페·지식iN·웹문서를 찾아 보완한다.
@@ -13,9 +10,9 @@ WebSearch는 미국 기준이라 한국어 자료에 약하다. 네이버 검색
 Python 3 표준 라이브러리만 쓴다.
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/naver.py "제주 대중교통 여행"
-python3 ${CLAUDE_SKILL_DIR}/scripts/naver.py "전기차 보조금" --type news --sort date --limit 5 --text
-python3 ${CLAUDE_SKILL_DIR}/scripts/naver.py "전세 계약 주의사항" --type cafe,kin
+python3 <스킬 폴더>/scripts/naver.py "제주 대중교통 여행"
+python3 <스킬 폴더>/scripts/naver.py "전기차 보조금" --type news --sort date --limit 5 --text
+python3 <스킬 폴더>/scripts/naver.py "전세 계약 주의사항" --type cafe,kin
 ```
 
 | 옵션 | 동작 |
@@ -45,9 +42,12 @@ Client Secret을 `~/.config/my-claude-skills/secrets.env`에 `NAVER_CLIENT_SECRE
 1. 한국어 검색어로 후보를 찾는다. 최신 이슈는 `--sort date`, 필요하면 종류를 좁힌다.
 2. 내용 확인이 필요한 링크는 원문을 읽는다. 뉴스는 `original_link`(언론사 원문)를 먼저
    읽는다. 블로그·카페가 로그인이나 iframe 때문에 WebFetch로 안 열리면
-   [agent-browser](../agent-browser/SKILL.md)를 쓴다.
+   `agent-browser` 스킬을 쓴다.
 3. 원문에서 확인한 내용에 출처 링크와 날짜를 붙여 답한다. `description`은 요약 일부라
    이것만으로 사실을 단정하지 않는다. 원문을 못 읽었으면 그 한계를 밝힌다.
+
+위 순서는 검색 한 가지만 부탁받았을 때의 것이다. 주제·기업 조사, 토론, 동향 보고에서는 뉴스 기사를 열거나 요약하지 않고
+제목·날짜·링크만 쓴다. 이유는 [동향 안내의 검증](trends.md#검증)에 있다.
 
 ## 출력과 종료 코드
 

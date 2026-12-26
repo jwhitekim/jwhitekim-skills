@@ -1,9 +1,6 @@
----
-name: paper-search
-description: "Use when asked to find research papers, look up paper metadata, download open-access full text to check numbers or benchmark results in the original, or find a paper's GitHub implementation and Hugging Face models, datasets, or Spaces, such as \"관련 논문 찾아줘\", \"이 논문 정보 확인해줘\", \"논문 원문 받아서 표 수치 확인해줘\", or \"이 논문 코드랑 모델 찾아줘\"."
----
+# 논문 검색 (papers.py)
 
-# paper-search
+`<스킬 폴더>`는 [SKILL.md](../SKILL.md)의 "도구 고르기"에 적힌 실제 경로로 바꿔 실행한다.
 
 논문을 검색하고 오픈 액세스 원문을 파일로 받는다. 논문의 GitHub 구현과 Hugging Face
 모델·데이터셋·Space도 찾는다. 논문 정보는 Semantic Scholar(S2)를 먼저 쓰고, 막히면
@@ -14,10 +11,10 @@ OpenAlex로 넘어간다. 원문을 읽고 해석하는 일은 Claude가 Read �
 Python 3 표준 라이브러리만 쓴다.
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/papers.py search "retrieval augmented generation" --limit 5 --year 2023- --oa-only
-python3 ${CLAUDE_SKILL_DIR}/scripts/papers.py paper ARXIV:2005.11401 --text
-python3 ${CLAUDE_SKILL_DIR}/scripts/papers.py fetch ARXIV:2005.11401
-python3 ${CLAUDE_SKILL_DIR}/scripts/papers.py links ARXIV:2401.15884 --text
+python3 <스킬 폴더>/scripts/papers.py search "retrieval augmented generation" --limit 5 --year 2023- --oa-only
+python3 <스킬 폴더>/scripts/papers.py paper ARXIV:2005.11401 --text
+python3 <스킬 폴더>/scripts/papers.py fetch ARXIV:2005.11401
+python3 <스킬 폴더>/scripts/papers.py links ARXIV:2401.15884 --text
 ```
 
 | 옵션 | 명령 | 동작 |
@@ -97,6 +94,7 @@ S2 키가 없으면 공용 한도를 나눠 써서 429가 잦다. 이때는 기�
 
 ## 한계
 
+- 구글 스칼라와 국내 논문 서비스(KCI, RISS, DBpia)는 검색하지 않는다. 국내 학술지 논문이 빠질 수 있다고 밝힌다.
 - 유료 논문의 원문은 받지 못한다. 다운로드 실패를 곧 유료 논문이라고 단정하지 않는다.
 - OpenAlex 결과에는 중복이나 관련 없는 항목이 섞일 수 있다. 제목·저자·DOI로 확인한다.
 - 조건이 다른 수치를 한 표에서 비교해도 되는지는 Claude가 원문을 읽고 판단한다.

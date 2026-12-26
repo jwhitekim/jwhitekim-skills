@@ -32,7 +32,7 @@ OPENALEX = "https://api.openalex.org"
 HF = "https://huggingface.co"
 S2_FIELDS = "paperId,title,year,venue,authors,citationCount,externalIds,openAccessPdf,url"
 S2_DETAIL_FIELDS = S2_FIELDS + ",abstract,tldr,publicationDate"
-UA = "my-claude-skills/paper-search"
+UA = "research-survey/1.0"
 DEFAULT_OUT = pathlib.Path(os.environ.get("XDG_CACHE_HOME") or "~/.cache").expanduser() / "my-claude-skills" / "papers"
 
 
