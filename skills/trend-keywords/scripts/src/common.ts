@@ -5,8 +5,8 @@ import type { Option, Row } from "./types.ts";
 import { seoulDate } from "./dates.ts";
 
 // 쉬운 한글 이름 -> 소스 명령명
-export const ALIASES: Record<string, string> = { "논문": "openalex", "뉴스": "news", "동향": "itfind" };
-export const LABELS: Record<string, string> = { openalex: "논문", news: "뉴스", itfind: "동향" };
+export const ALIASES: Record<string, string> = { "논문": "openalex", "뉴스": "news", "동향": "itfind", "키워드": "keywords" };
+export const LABELS: Record<string, string> = { openalex: "논문", news: "뉴스", itfind: "동향", keywords: "키워드" };
 
 export const GUIDE = `trend.mjs - 분야별 기업 동향 수집 (분야는 fields/<분야>.json)
 
@@ -14,6 +14,7 @@ export const GUIDE = `trend.mjs - 분야별 기업 동향 수집 (분야는 fiel
   trend.mjs 논문        논문 많이 낸 기업 순위 (글로벌)
   trend.mjs 뉴스        국내 뉴스에 많이 나온 기업 순위
   trend.mjs 동향        ICT 동향 보고서 목록
+  trend.mjs 키워드      최근 뉴스 제목에서 자주 나온 단어·두 단어 묶음 (키워드 후보)
   trend.mjs 비교 논문   지난번 결과와 비교 (늘어난 기업, 새 항목)
 
 모든 명령에 --field <분야>를 붙일 수 있습니다. 기본은 ai-agent입니다.

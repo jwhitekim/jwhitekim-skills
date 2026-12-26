@@ -4,6 +4,7 @@ import * as compare from "./compare.ts";
 import { loadSecrets } from "./env.ts";
 import * as output from "./output.ts";
 import { SOURCES } from "./sources/index.ts";
+import { source as keywords } from "./keywords.ts";
 import type { Source } from "./types.ts";
 import { saveResult } from "./results.ts";
 import { field, fieldIds, fieldLabel, tagField, useField } from "./field.ts";
@@ -82,7 +83,7 @@ async function main(): Promise<number> {
     console.error(`\n완료: ${SOURCES.length}개 중 ${ok}개 성공.`);
     return ok ? 0 : 1;
   }
-  const src = SOURCES.find((s) => s.name === cmd);
+  const src = SOURCES.find((s) => s.name === cmd) ?? (cmd === keywords.name ? keywords : undefined);
   if (!src) {
     console.error(`trend.mjs: 알 수 없는 명령: ${argv[0]}\n\n${GUIDE}`);
     return 2;

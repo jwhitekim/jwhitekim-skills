@@ -1,6 +1,6 @@
 ---
 name: trend-keywords
-description: "Use when collecting, verifying, comparing, and reporting industry trends or researching one company from Korean news, papers, and government ICT reports — \"동향 보고해줘\", \"요즘 뜨는 기업 알려줘\", \"지난번이랑 뭐 바뀌었어?\", \"업스테이지 조사해줘\". For a simple Naver search, use naver-search instead."
+description: "Use when collecting, verifying, comparing, and reporting industry trends or researching one company from Korean news, papers, and government ICT reports — \"동향 보고해줘\", \"요즘 뜨는 기업 알려줘\", \"지난번이랑 뭐 바뀌었어?\", \"업스테이지 조사해줘\", or suggesting trend keywords and Naver News search phrases with words to include or exclude — \"요즘 피지컬 AI 키워드 뽑아줘\", \"네이버 뉴스에서 검색할 키워드 알려줘\". For a simple Naver search, use naver-search instead."
 ---
 
 # trend-keywords
@@ -27,6 +27,7 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 비교 --from output/기준선_이전
 | `동향` | 정부 ICT 동향 자료 목록(제목·날짜·링크) | 하루 100회 한도. 조사당 1~2회만 |
 | `비교 <이름>` 또는 `비교 --from 이전 --to 이번` | 저장된 최신 결과와 이전 결과의 증감 또는 새 항목 | [비교](#비교) 참고 |
 | `전체` | 세 자료를 기본 조건으로 수집 | 옵션은 `--format`, `--out -`만 |
+| `키워드` | 최근 뉴스 제목에서 자주 나온 단어·두 단어 묶음과 예시 제목 | 검색어당 최근 `--max`건(기본 100). [키워드 뽑기](#키워드-뽑기) 참고 |
 
 | 옵션 | 동작 |
 |---|---|
@@ -56,6 +57,26 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 비교 --from output/기준선_이전
 - `physical-ai`의 기업 사전은 첫 초안이다. 수집 결과에서 자주 나오지만 사전에 없는 기업은 사용자에게 알리고, 동의를 받아 파일에 추가한다.
 - 새 분야는 기존 파일을 본떠 만든다. `contexts`는 동음이의어 기업을 문맥으로 거르는 정규식, `particle_aliases`는 뒤에 조사가 붙을 때만 인정할 짧은 별칭이다.
 - `ai-agent` 기업 사전을 바꾸면 예전 결과와 비교할 때 조건이 다르다는 경고가 나온다.
+
+## 키워드 뽑기
+
+사용자가 네이버 뉴스 앱에서 직접 검색할 키워드를 고르게 돕는다. 기사를 대신 읽고 판단하지 않는다.
+
+```bash
+node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 키워드 --field physical-ai --format json --out output/키워드.json
+```
+
+1. 프로그램이 검색어마다 최근 기사 100건의 제목을 받아, 분야 검색어와 흔한 말을 뺀 단어·두 단어 묶음을 센다.
+   결과는 후보, 나온 제목 수(`titles`), 기사 100건당 비율(`per100`), 예시 제목이다. 기간이 아니라 기사 수로 자르므로 몇 날짜치인지는 화면의 기간을 본다.
+2. Claude가 후보에서 키워드 3~5개를 고른다. 같은 소식을 가리키는 후보(예: `현대차그룹`, `아틀라스`)는 하나로 묶는다.
+   기업명이나 제품명만으로는 분야와 관계없는 기사가 섞이므로, 그럴 때는 분야 말을 같이 쓸 단어로 붙인다.
+3. 예시 제목에서 분야와 관계없는 기사를 끌어오는 단어(주가, 특징주, 코스닥, 급등 등)를 뺄 단어로 제안한다. 근거가 된 예시 제목을 함께 보여 준다.
+4. 키워드마다 "검색어 / 뺄 단어 / 왜 골랐는지"를 한 줄로 쓴다. 검색어는 키워드와 같이 쓸 단어를 이어 쓴다.
+   여러 낱말이 한 덩어리인 말은 `"로봇 학습 데이터"`처럼 큰따옴표로 묶는다.
+   뺄 단어는 검색어에 `-`로 붙이지 않고 따로 적는다. 2026-12-25 시험에서 네이버 뉴스 API는 `휴머노이드 -주가`를
+   `휴머노이드 주가`와 같은 결과로 돌려줬다. 큰따옴표는 결과를 줄였다. 앱에서 같은지는 확인하지 못했다.
+
+새로 뜨는 키워드인지는 알 수 없다. 지난 기간과 비교하지 않고, 지금 많이 나오는 말만 센다.
 
 ## 키
 
@@ -126,5 +147,5 @@ node ${CLAUDE_SKILL_DIR}/scripts/trend.mjs 뉴스 --input output/원본.json --r
 ## 한계
 
 - 사전에 없는 기업은 뉴스·동향의 기업 순위에 나오지 않는다. `--query`로 검색어만 바꾸면 기업 사전은 그 분야 것을 그대로 쓴다.
-- 트렌드 키워드를 뽑는 기능은 아직 없다.
+- 키워드 후보는 제목의 낱말을 센 것이라 형태소 분석을 하지 않는다. `8736억`과 `8736억원`처럼 같은 말이 따로 셀 수 있다.
 - 웹 Claude Code에서는 아직 확인하지 않았다. 동향은 2026-12-16과 2026-12-25 시험에서 상대 서버의 시간 초과로 실패했다.
