@@ -23,13 +23,22 @@ export function pubDate(s: string): string {
   return seoulDate(date);
 }
 
-async function search(query: string, start: number, cid: string, secret: string, display: number): Promise<any[]> {
+/** 있는 키만 붙인다. 웹 Claude Code에서는 빠진 헤더를 Network secrets가 채운다. */
+function authHeaders(cid?: string, secret?: string): Record<string, string> {
+  return { ...(cid && { "X-NCP-APIGW-API-KEY-ID": cid }), ...(secret && { "X-NCP-APIGW-API-KEY": secret }) };
+}
+
+async function search(query: string, start: number, cid: string | undefined, secret: string | undefined, display: number): Promise<any[]> {
   const qs = new URLSearchParams({ query, display: String(display), start: String(start), sort: "date" });
   const r = await fetch(`${API}?${qs}`, {
-    headers: { "X-NCP-APIGW-API-KEY-ID": cid, "X-NCP-APIGW-API-KEY": secret },
+    headers: authHeaders(cid, secret),
     signal: AbortSignal.timeout(30_000),
   });
-  if (!r.ok) throw new Error(`네이버 뉴스 API HTTP ${r.status}`);
+  if (!r.ok) {
+    const hint = process.env.CLAUDE_CODE_REMOTE === "true" && [401, 403].includes(r.status)
+      ? " — 웹 환경 설정의 Network secrets에 네이버 키 두 개가 등록됐는지 확인하세요." : "";
+    throw new Error(`네이버 뉴스 API HTTP ${r.status}${hint}`);
+  }
   return (await r.json()).items;
 }
 
@@ -54,7 +63,7 @@ export const source: Source = {
       return opts.mode === "articles" ? rows : rank(rows).map((r) => ({ ...r, period: (opts._collection as { period: string }).period }));
     }
     const cid = process.env.NAVER_CLIENT_ID, secret = process.env.NAVER_CLIENT_SECRET;
-    if (!cid || !secret) throw new Error("NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 환경변수를 설정하세요.");
+    if ((!cid || !secret) && process.env.CLAUDE_CODE_REMOTE !== "true") throw new Error("NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 환경변수를 설정하세요.");
     const queries = (opts.query as string[] | undefined)?.length ? (opts.query as string[]) : field().news;
     const max = Number(opts.max ?? 1000);
     const days = Number(opts.days ?? 7) || 0;

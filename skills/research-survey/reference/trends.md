@@ -79,7 +79,7 @@ node <스킬 폴더>/scripts/trend/trend.mjs 키워드 --field physical-ai --for
 
 뉴스는 `NAVER_CLIENT_ID`와 `NAVER_CLIENT_SECRET`, 동향은 `DATA_GO_KR_KEY`가 필요하다. 논문은
 키가 필요 없다. 환경변수를 먼저 쓰고, 없으면 `~/.config/my-claude-skills/secrets.env`에서
-읽는다. 키 값은 출력하거나 보고서에 넣지 않는다.
+읽는다. 웹 Claude Code에서 네이버 키는 [Network secrets](naver.md#키)로 넣는다. 키 값은 출력하거나 보고서에 넣지 않는다.
 
 ## 사용 순서
 

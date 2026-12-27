@@ -31,6 +31,17 @@ python3 <스킬 폴더>/scripts/naver.py "전세 계약 주의사항" --type caf
 `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`이 모두 필요하다. 환경변수를 먼저 보고, 없으면
 `~/.config/my-claude-skills/secrets.env`에서 읽는다.
 
+웹 Claude Code에는 이 파일이 없다. 클라우드 환경 설정의 **Network secrets**에 아래 두 개를 등록하면, 스크립트가 키 없이
+보낸 요청에 Anthropic의 프록시가 키를 붙인다. Claude와 스크립트는 키 값을 보지 못한다. 채팅으로 키를 받지 않는다.
+
+| 허용 호스트 | 헤더 이름 | 값 |
+|---|---|---|
+| `naverapihub.apigw.ntruss.com` | `X-NCP-APIGW-API-KEY-ID` | Client ID |
+| `naverapihub.apigw.ntruss.com` | `X-NCP-APIGW-API-KEY` | Client Secret |
+
+한 호스트에 두 개가 함께 붙는지는 아직 웹에서 확인하지 못했다. 하나만 붙으면 Client ID는 환경변수 `NAVER_CLIENT_ID`로,
+Secret은 Network secrets로 나눠 넣는다. 401이나 403이 나오면 이 등록부터 확인한다.
+
 검색 API는 네이버 개발자센터에서 네이버 클라우드 플랫폼의 NAVER API HUB로 옮겨졌다.
 개발자센터 키로는 인증에 실패한다. 발급은 네이버 클라우드 콘솔의 **Application Services >
 NAVER API HUB > Application**에서 앱을 등록하고 검색 API를 고른다
