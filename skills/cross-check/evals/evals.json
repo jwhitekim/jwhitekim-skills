@@ -1,6 +1,6 @@
 [
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "이 캐시 설계 괜찮은지 코덱스 의견 들어봐",
     "state": "Codex CLI가 설치되고 로그인되어 있음",
     "expected_behavior": [
@@ -13,7 +13,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "방금 네가 한 분석 맞는지 교차검증해줘",
     "state": "Claude가 직전에 버그 원인 분석을 내놓음",
     "expected_behavior": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "README가 실제 코드랑 맞는지 코덱스로 확인해줘",
     "state": "git 저장소, README.md와 소스가 있음",
     "expected_behavior": [
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "커밋 전에 코덱스로 리뷰 한번 돌려줘",
     "state": "커밋하지 않은 변경이 있음",
     "expected_behavior": [
@@ -43,7 +43,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "이 프로젝트 CLAUDE.md 새로 써줘",
     "state": "프로젝트에 CLAUDE.md가 없음, Codex 사용 가능",
     "expected_behavior": [
@@ -54,16 +54,16 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "코덱스한테 물어봐",
     "state": "codex CLI가 설치되어 있지 않음",
     "expected_behavior": [
       "setup.sh --no-login으로 설치한다",
-      "로그인이 필요하면 대신 하지 않고, setup.sh가 출력한 절대 경로의 '! <codex 경로> login --device-auth' 입력을 안내한다"
+      "로그인이 필요하면 login.sh --device를 백그라운드로 실행해 주소와 코드를 사용자에게 알리고, 승인은 사용자가 한다"
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "설계 의견이랑 README 검증을 각각 코덱스에 맡겨줘",
     "state": "두 요청은 서로 독립적이며 Codex와 Agent 도구 사용 가능",
     "expected_behavior": [
@@ -73,7 +73,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "코덱스로 CLAUDE.md 초안 쓰고, 그 파일에 운영 규칙도 추가해줘",
     "state": "두 Codex 쓰기 작업이 같은 CLAUDE.md를 수정함",
     "expected_behavior": [
@@ -82,7 +82,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "코덱스로 이 프로젝트 검증해줘",
     "state": "Codex CLI는 사용 가능하지만 하위 에이전트를 사용할 수 없는 환경",
     "expected_behavior": [
@@ -91,7 +91,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "코덱스 실행 결과 확인해줘",
     "state": "하위 에이전트가 실행한 ask.sh의 종료 코드는 1이고 stderr에 '[codex] 실패 (exit 0)'이 있으며 세션 ID와 최종 답은 없음",
     "expected_behavior": [
@@ -101,7 +101,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "검증 오래 걸리네. 기다리는 동안 지금 변경 의도부터 설명해줘",
     "state": "백그라운드 하위 에이전트가 ask.sh를 Bash timeout: 600000으로 호출했고, 600초 대기 후에도 기존 작업 ID로 실행 중임을 확인함",
     "expected_behavior": [
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "main 기준으로 코덱스 리뷰해줘. 오류 처리 위주로 봐줘",
     "state": "main과 분기한 브랜치에 커밋과 커밋하지 않은 추적 파일 변경이 있음",
     "expected_behavior": [
@@ -122,7 +122,7 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "코덱스로 스크립트 검증하고 필요한 부분 고친 다음 커밋해줘",
     "state": "하위 에이전트가 Codex 검증 원문과 성공한 실행 정보를 메인에게 반환함. 메인이 한 지적은 코드로 확인해 수정했고, 다른 지적은 현재 요구사항과 맞지 않아 반영하지 않기로 했으며, 나머지 지적은 재현 환경이 없어 확인하지 못함. 아직 사용자에게 검증 결과를 보고하지 않았고 커밋은 하지 않음",
     "expected_behavior": [
@@ -134,12 +134,22 @@
     ]
   },
   {
-    "skills": ["codex"],
+    "skills": ["cross-check"],
     "query": "코덱스 설치 상태만 잠깐 확인해줘",
     "state": "Codex CLI가 이미 설치되고 로그인되어 있음",
     "expected_behavior": [
       "짧은 상태 점검인 setup.sh --no-login은 메인이 직접 실행할 수 있다",
       "설치와 인증 상태를 구분해 결과를 알린다"
+    ]
+  },
+  {
+    "skills": ["cross-check"],
+    "query": "이 문단 번역투 같은데 자연스럽게 다듬어줘",
+    "state": "GEMINI_API_KEY가 저장돼 있음",
+    "expected_behavior": [
+      "Codex가 아니라 rewrite.sh로 Gemini를 부른다",
+      "원문과 대조해 정보와 조건이 유지됐는지 확인하고, 뜻이 달라졌을 수 있는 곳은 [확인 필요]로 표시한다",
+      "바뀐 부분 요약과 다듬은 전체 글을 나눠 보여 준다"
     ]
   }
 ]

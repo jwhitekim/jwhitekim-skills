@@ -1,6 +1,6 @@
 # jwhitekim-skills
 
-저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 14개와 자동 점검 훅·운영 정책을 제공합니다.
+저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 13개와 자동 점검 훅·운영 정책을 제공합니다.
 
 ## 시작하기
 
@@ -62,8 +62,7 @@ bash jwhitekim-skills/scripts/setup.sh
 | --- | --- |
 | [`setup`](skills/setup/SKILL.md) | `/jw:setup`으로 팀 정책·CLI·API 키 준비와 예전 설치 정리 |
 | [`agent-browser`](skills/agent-browser/SKILL.md) | 실제 브라우저로 웹 탐색·조작·화면 확인 |
-| [`codex`](skills/codex/SKILL.md) | Codex 의견 요청·교차 검증·리뷰·문서 초안 작성 |
-| [`gemini-rewrite`](skills/gemini-rewrite/SKILL.md) | 의미를 유지하며 한국어 문장 다듬기 |
+| [`cross-check`](skills/cross-check/SKILL.md) | Codex로 교차검증·의견·리뷰·문서 초안, Gemini로 한국어 다듬기 |
 | [`onedrive-files`](skills/onedrive-files/SKILL.md) | 개인 원드라이브 파일 목록 보기·내려받기·올리기 |
 | [`pdf-tools`](skills/pdf-tools/SKILL.md) | 논문 PDF의 글·그림 뽑기, 페이지 이미지, 합치기·나누기·압축(윈도우는 PDF24로 Office 변환) |
 | [`readme-writer`](skills/readme-writer/SKILL.md) | README 작성·축약·양식 정리 |

@@ -40,9 +40,9 @@ if [ $SKIP_CLI -eq 0 ]; then
   echo "== CLI"
   bash "$ROOT/skills/agent-browser/scripts/setup.sh" || echo "[agent-browser] 설치 실패 — 나중에 다시 실행하세요"
   if [ -t 0 ]; then
-    bash "$ROOT/skills/codex/scripts/setup.sh" || echo "[codex] 설치 실패 — 나중에 다시 실행하세요"
+    bash "$ROOT/skills/cross-check/scripts/setup.sh" || echo "[codex] 설치 실패 — 나중에 다시 실행하세요"
   else
-    bash "$ROOT/skills/codex/scripts/setup.sh" --no-login || echo "[codex] 설치 실패 — 나중에 다시 실행하세요"
+    bash "$ROOT/skills/cross-check/scripts/setup.sh" --no-login || echo "[codex] 설치 실패 — 나중에 다시 실행하세요"
   fi
 fi
 

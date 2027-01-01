@@ -99,7 +99,7 @@
       "readme-writer"
     ],
     "query": "이 프로젝트 README 간단하게 써줘.",
-    "state": "작은 공개 API가 있는 소규모 라이브러리다. README가 없음. codex와 gemini-rewrite 스킬이 설치되어 있지 않음. package.json에 build, test 스크립트가 있음.",
+    "state": "작은 공개 API가 있는 소규모 라이브러리다. README가 없음. cross-check 스킬이 설치되어 있지 않음. package.json에 build, test 스크립트가 있음.",
     "expected_behavior": [
       "Codex 없이 직접 초안을 쓰고, 다듬기와 검증도 직접 수행한다",
       "명령은 package.json에서 확인한 build, test만 쓴다",

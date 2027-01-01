@@ -1,6 +1,6 @@
 #!/bin/bash
 # API 키를 ~/.config/my-claude-skills/secrets.env(권한 600)에 저장하거나 상태를 확인한다.
-# gemini-rewrite·research-survey·onedrive-files 스크립트가 환경변수가 없을 때 이 파일에서 읽는다.
+# cross-check·research-survey·onedrive-files 스크립트가 환경변수가 없을 때 이 파일에서 읽는다.
 #
 # 사용: keys.sh                  환경변수에 있는 값 저장, 터미널이면 빠진 키를 입력받음
 #       keys.sh --from <.env>    .env 파일의 값을 우선 저장(실행하지 않고 해당 키 줄만 읽음)

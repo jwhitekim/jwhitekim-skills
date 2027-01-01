@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 공용 Gemini API 호출기. 프롬프트를 받아 텍스트 응답만 stdout으로 낸다.
-# gemini-rewrite 및 그 이후 만들어질 다른 Gemini 기반 스킬(문서/영상 분석 등)이
+# cross-check의 rewrite.sh 및 그 이후 만들어질 다른 Gemini 기반 스킬(문서/영상 분석 등)이
 # 이 한 벌을 공유한다 — API 호출/에러 처리 로직을 스킬마다 복사하지 않기 위함.
 #
 # 사용: call.sh "<프롬프트>"  또는  call.sh < prompt.txt
