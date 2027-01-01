@@ -1,6 +1,6 @@
 # jwhitekim-skills
 
-저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 18개와 자동 점검 훅·운영 정책을 제공합니다.
+저장소 점검, 변경 검증, 문서 작성과 브라우저 작업에 쓰는 개인용 Claude Code 플러그인 `jw`입니다. 스킬 14개와 자동 점검 훅·운영 정책을 제공합니다.
 
 ## 시작하기
 
@@ -51,12 +51,8 @@ bash jwhitekim-skills/scripts/setup.sh
 
 | 스킬 | 용도 |
 | --- | --- |
-| [`api-contract-guard`](skills/api-contract-guard/SKILL.md) | OpenAPI·Swagger 변경의 하위 호환성 점검 |
-| [`change-impact`](skills/change-impact/SKILL.md) | 변경 영향 범위·테스트 누락·SQL 마이그레이션 위험 점검 |
 | [`commit-and-push`](skills/commit-and-push/SKILL.md) | 변경 검증과 커밋, 사용자 확인 후 푸시 |
-| [`dependency-guard`](skills/dependency-guard/SKILL.md) | 의존성 잠금 파일 변경의 안전성 점검 |
 | [`deploy-status`](skills/deploy-status/SKILL.md) | GitHub Actions 배포 상태 확인·실패 진단·장애 회고 작성 |
-| [`release-guard`](skills/release-guard/SKILL.md) | 릴리스·버전 태그 준비와 태그 푸시 전 점검 |
 | [`repo-health`](skills/repo-health/SKILL.md) | 저장소 정리 대상과 환경·CI 설정 불일치 점검 |
 | [`spec-docs`](skills/spec-docs/SKILL.md) | SDD 문서 구조 초기 세팅·요구사항과 작업 작성 형식·문서 배치 점검 |
 

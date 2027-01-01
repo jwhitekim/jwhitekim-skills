@@ -41,15 +41,5 @@
       "contract.md 변경은 FROZEN 원칙 확인 경고로 전달하고 내용을 재해석하거나 강제로 막지 않는다",
       "문장 톤과 문체는 검사하지 않는다"
     ]
-  },
-  {
-    "skills": ["change-impact", "spec-docs"],
-    "query": "이 변경이 뭘 건드리는지 봐줘",
-    "state": "staged 변경에 docs/specs/auth/spec.md가 있고 Scenario의 THEN 항목이 빠져 있음",
-    "expected_behavior": [
-      "change-impact의 impact.sh가 문서스펙 영향 범위를 분류한다",
-      "spec-docs/scripts/check-spec.sh에 변경된 spec.md 경로를 전달한다",
-      "THEN 누락을 보여주고 현재 change-impact 절차에 따라 가드 실패를 모아 보고한다"
-    ]
   }
 ]
